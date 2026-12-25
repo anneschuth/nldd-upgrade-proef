@@ -1,4 +1,4 @@
-name: Upgrade designsysteem
+name: Upgrade van het designsysteem
 on:
   workflow_dispatch:
     inputs:
