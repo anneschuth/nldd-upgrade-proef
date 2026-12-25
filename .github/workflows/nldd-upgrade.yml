@@ -25,7 +25,7 @@ jobs:
       pull-requests: write
     steps:
       # De branch van design-system#490, op een vaste commit.
-      - uses: NederlandseDigitaleDienst/design-system/upgrade@949a8c0fc536e3e4d2cf992971104eb1f34902f5
+      - uses: NederlandseDigitaleDienst/design-system/upgrade@78a8835322c5e6572e3a04b2e14fe7ee5c6d059f
         with:
           from-source: true
           version: ${{ inputs.version }}
