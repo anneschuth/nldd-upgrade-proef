@@ -5,3 +5,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Comes as a pull request from the design system, with the fixes: https://design.digitaledienst.overheid.nl/handleidingen/upgraden/
+      - dependency-name: "@nldd/design-system"
