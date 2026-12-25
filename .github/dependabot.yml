@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Elke maandag de pakketten van npm.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly

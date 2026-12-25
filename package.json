@@ -1,0 +1,14 @@
+{
+  "name": "nldd-upgrade-proef",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@nldd/design-system": "0.32.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
