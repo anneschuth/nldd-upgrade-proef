@@ -12,6 +12,10 @@ on:
         description: Laat een agent de lijst afwerken
         type: boolean
         default: false
+      ongeldige-sleutel:
+        description: Geef een sleutel mee die de API weigert
+        type: boolean
+        default: false
 jobs:
   upgrade:
     runs-on: ubuntu-latest
@@ -21,12 +25,12 @@ jobs:
       pull-requests: write
     steps:
       # De branch van design-system#490, op een vaste commit.
-      - uses: NederlandseDigitaleDienst/design-system/upgrade@45d5fa15093d43ad2a356fbcc1d3f749ab466d55
+      - uses: NederlandseDigitaleDienst/design-system/upgrade@949a8c0fc536e3e4d2cf992971104eb1f34902f5
         with:
           from-source: true
           version: ${{ inputs.version }}
           build: ${{ inputs.build }}
           site: ${{ inputs.build != '' && 'dist' || '' }}
           agent: ${{ inputs.agent }}
-          anthropic-api-key: ${{ inputs.agent && secrets.ANTHROPIC_API_KEY || '' }}
-          claude-code-oauth-token: ${{ inputs.agent && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          anthropic-api-key: ${{ inputs.ongeldige-sleutel && 'geen-echte-sleutel' || inputs.agent && secrets.ANTHROPIC_API_KEY || '' }}
+          claude-code-oauth-token: ${{ inputs.agent && !inputs.ongeldige-sleutel && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
