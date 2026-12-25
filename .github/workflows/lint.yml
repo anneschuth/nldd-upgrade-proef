@@ -9,5 +9,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: npx --yes @nldd/design-system@0.32.0 lint .
+      - run: npx --yes @nldd/design-system@0.34.0 lint .
       - run: git log -1 --oneline && git diff --check HEAD
