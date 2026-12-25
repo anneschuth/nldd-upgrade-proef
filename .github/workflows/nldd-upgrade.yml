@@ -32,5 +32,5 @@ jobs:
           build: ${{ inputs.build }}
           site: ${{ inputs.build != '' && 'dist' || '' }}
           agent: ${{ inputs.agent }}
-          anthropic-api-key: ${{ inputs.ongeldige-sleutel && 'geen-echte-sleutel' || inputs.agent && secrets.ANTHROPIC_API_KEY || '' }}
+          anthropic-api-key: ${{ inputs.ongeldige-sleutel && format('{0}-{1}-{2}', 'proef', github.run_id, 'ongeldig') || inputs.agent && secrets.ANTHROPIC_API_KEY || '' }}
           claude-code-oauth-token: ${{ inputs.agent && !inputs.ongeldige-sleutel && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
